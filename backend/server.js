@@ -1,14 +1,15 @@
 
-
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 require("dotenv").config();
 
 const expenseRoutes = require("./routes/expenseRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
@@ -28,7 +29,10 @@ app.get("/api/test", (req, res) => {
 // Expense APIs
 app.use("/api/expenses", expenseRoutes);
 
-// MongoDB connection
+// Authentication APIs
+app.use("/api/auth", authRoutes);
+
+// MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB Connected Successfully!");
@@ -40,5 +44,8 @@ mongoose.connect(process.env.MONGO_URI)
         });
     })
     .catch((error) => {
-        console.error("MongoDB Connection Failed:", error.message);
+        console.error(
+            "MongoDB Connection Failed:",
+            error.message
+        );
     });
